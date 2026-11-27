@@ -22,7 +22,7 @@
 ### 1. Клонування репозиторію
 
 ```bash
-git clone <URL_ВАШОГО_РЕПОЗИТОРІЮ>
+git clone https://github.com/llens202/home-work-63-express-jwt-cookies-static-files
 ```
 
 ### 2. Перехід до папки проєкту
