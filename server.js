@@ -1,0 +1,50 @@
+import express from "express";
+import cookieParser from "cookie-parser";
+import pug from "pug";
+import ejs from "ejs";
+import { sessionMiddleware } from './middlewares/sessionMiddleware.js';
+import { getRoot } from './controllers/rootController.js';  
+import usersRoutes from './routes/usersRoutes.js';
+import articlesRoutes from './routes/articlesRoutes.js';
+import authRoutes from './routes/authRoutes.js';
+import { logRequests } from './middlewares/logRequests.js';
+import { errorHandler } from './middlewares/errorHandler.js';
+import themeRoutes from './routes/themeRoutes.js';
+import 'dotenv/config';
+
+
+const app = express();
+
+app.use(cookieParser());
+
+app.use(express.static('public'));
+
+app.engine('pug', pug.__express);
+app.engine('ejs', ejs.__express);
+
+app.set('views', './views');
+
+
+app.use(express.json());
+
+app.use(sessionMiddleware);
+
+app.use(logRequests);
+
+ app.get("/", getRoot);
+ 
+ app.use("/articles", articlesRoutes);
+
+ app.use("/users", usersRoutes);
+
+ app.use("/theme", themeRoutes);
+
+ app.use("/auth", authRoutes);
+
+ app.use(errorHandler);
+
+ app.listen(3000, () => {
+    console.log('Server is running on port 3000');
+ });
+
+ 
